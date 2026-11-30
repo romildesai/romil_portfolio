@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Romil Desai — Data Engineer</title>
+    <meta name="description" content="Portfolio of Romil Desai, Toronto — Data Engineer. SQL, data modelling, pipelines and ETL, warehousing with Snowflake, Spark, Kafka, Airflow, Databricks, BigQuery ML, and cloud data tools on GCP, AWS and Azure." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root{
+        --bg:#f7f5f0; --bg-2:#efece4; --card:#ffffff; --ink:#17201c; --ink-2:#42514a; --muted:#6b7a72;
+        --line:#ddd8cc; --accent:#0c6b58; --accent-ink:#ffffff; --accent-soft:#dff0ea;
+        --amber:#b7791f; --chip:#eef0ea; --shadow:0 10px 30px rgba(23,32,28,.08);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101613; --bg-2:#161e1a; --card:#1a231f; --ink:#eef2ee; --ink-2:#c3cec7; --muted:#93a39a;
+          --line:#2c3832; --accent:#3ec9a7; --accent-ink:#0b1512; --accent-soft:#17362d;
+          --amber:#e0aa3e; --chip:#232e29; --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
+      a{color:var(--accent)}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+      header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+      .brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+      .brand .mono{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:4px 7px}
+      .nav nav{display:flex;flex-wrap:wrap;gap:2px}
+      .nav nav a{color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+      .nav nav a:hover,.nav nav a.active{background:var(--chip);color:var(--ink)}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;padding:11px 18px;min-height:46px;cursor:pointer;text-decoration:none;font-family:inherit}
+      .btn:hover{filter:brightness(1.07)}
+      .btn.ghost{background:transparent;color:var(--accent)}
+      .hero{padding:52px 0 8px}
+      .kicker{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+      h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(44px,8vw,72px);line-height:1.02;margin:0 0 6px}
+      .roles{font-size:clamp(20px,3.6vw,28px);font-weight:700;margin:0 0 16px}
+      .roles span{color:var(--muted);font-weight:500}
+      .lede{font-size:18px;color:var(--ink-2);max-width:660px;margin:0 0 14px}
+      .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:15px;margin-bottom:26px}
+      .meta-row b{color:var(--ink-2);font-weight:600}
+      .meta-row a{font-weight:600}
+      .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+      .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
+      .stat .num{font-family:"DM Serif Display",Georgia,serif;font-size:30px;line-height:1.05;color:var(--accent)}
+      .stat .lbl{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+      section{padding:44px 0 6px}
+      h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,38px);margin:0 0 8px}
+      .sec-sub{color:var(--muted);margin:0 0 24px;max-width:660px}
+      .strength-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      .strength{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .strength h3{margin:0 0 6px;font-size:17px}
+      .strength p{margin:0;color:var(--ink-2);font-size:15px}
+      .strength .ico{font-size:22px;display:block;margin-bottom:10px}
+      .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .skill-card h3{margin:0 0 4px;font-size:17px}
+      .skill-card p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+      .tags{display:flex;flex-wrap:wrap;gap:7px}
+      .tag{font-size:13.5px;font-weight:500;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink-2)}
+      .tag.hot{background:var(--accent-soft);border-color:color-mix(in srgb, var(--accent) 40%, transparent);color:var(--ink)}
+      .proj-grid{display:grid;grid-template-columns:1fr;gap:16px}
+      .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:1.05fr .95fr}
+      .proj-body{padding:24px}
+      .proj-body h3{margin:0 0 4px;font-size:21px}
+      .proj-type{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+      .proj-body p{color:var(--ink-2);margin:0 0 12px}
+      .proj-body ul{margin:0 0 16px;padding-left:20px;color:var(--ink-2)}
+      .proj-body li{margin:4px 0}
+      .proj-viz{background:var(--bg-2);border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+      .viz-title{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .viz-cap{font-size:13px;color:var(--muted)}
+      .proj.featured{grid-template-columns:1fr}
+      .arch-panel{border-top:1px solid var(--line);background:var(--bg-2);padding:26px 24px 24px}
+      .arch-kicker{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+      .arch-panel h4{margin:0 0 6px;font-size:19px}
+      .arch-intro{margin:0 0 20px;color:var(--ink-2);font-size:15px;max-width:760px}
+      .arch-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:14px}
+      .arch-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+      .arch-box.core{border-color:var(--accent);background:var(--accent-soft)}
+      .arch-box .stage{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+      .arch-box h5{margin:0 0 5px;font-size:15.5px;line-height:1.3}
+      .arch-box p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+      .arch-box ul{margin:8px 0 0;padding-left:16px;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+      .arch-box li{margin:3px 0}
+      .arch-arrow{align-self:center;color:var(--muted);font-size:20px;font-weight:700;line-height:1}
+      .arch-schema{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+      .arch-schema .stage{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+      .schema-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;align-items:center}
+      .schema-col{display:grid;gap:8px}
+      .schema-node{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px;font-size:13.5px;text-align:center}
+      .schema-node b{display:block;font-size:14px}
+      .schema-node span{color:var(--muted);font-size:12.5px}
+      .schema-fact{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);text-align:center;border-radius:10px;padding:14px 12px}
+      .schema-fact b{display:block;font-size:15px;margin-bottom:4px}
+      .schema-fact span{font-size:13px;opacity:.9}
+      .arch-loop{border:1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);border-radius:12px;padding:14px 16px;margin-bottom:18px;background:color-mix(in srgb, var(--accent-soft) 45%, transparent)}
+      .arch-loop p{margin:0;color:var(--ink-2);font-size:14.5px}
+      .arch-loop b{color:var(--ink)}
+      .arch-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      .arch-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+      .arch-note h5{margin:0 0 5px;font-size:14.5px}
+      .arch-note p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.5}
+      @media (max-width:760px){
+        .arch-flow{grid-template-columns:1fr}
+        .arch-arrow{transform:rotate(90deg);justify-self:center;padding:2px 0}
+        .schema-grid{grid-template-columns:1fr}
+        .arch-notes{grid-template-columns:1fr}
+      }
+      .timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:26px;display:grid;gap:30px}
+      .job{position:relative}
+      .job::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+      .job h3{margin:0;font-size:19px}
+      .job .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);font-weight:600;margin:2px 0 8px}
+      .job ul{margin:0;padding-left:20px;color:var(--ink-2)}
+      .job li{margin:4px 0}
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .info-card h3{margin:0 0 4px;font-size:18px}
+      .info-card .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:600;margin:0 0 8px}
+      .info-card p,.info-card li{color:var(--ink-2)}
+      .info-card ul{margin:8px 0 0;padding-left:20px}
+      .info-card li{margin:4px 0}
+      .contact-card{background:var(--ink);color:#eef2ee;border-radius:18px;padding:30px;margin-top:10px}
+      @media (prefers-color-scheme: dark){ .contact-card{background:#e8ede9;color:#17201c} }
+      .contact-card h2{margin-bottom:6px}
+      .contact-card p{opacity:.85;max-width:580px;margin:0 0 20px}
+      .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
+      .contact-item{background:rgba(127,127,127,.14);border-radius:10px;padding:14px}
+      .contact-item .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+      .contact-item .v{font-weight:600;font-size:15.5px;word-break:break-word}
+      .contact-item a{color:inherit}
+      .contact-card .btn{border-color:currentColor}
+      .contact-card .btn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .copied{font-size:14px;font-weight:600;margin-left:6px}
+      footer{padding:36px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:48px}
+      footer a{color:var(--muted)}
+      @media (max-width:760px){
+        .stats{grid-template-columns:1fr 1fr}
+        .strength-grid,.skill-grid,.two-col,.contact-grid{grid-template-columns:1fr}
+        .proj{grid-template-columns:1fr}
+        .proj-viz{border-left:none;border-top:1px solid var(--line)}
+        .hero{padding-top:36px}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#top"><span class="mono">RD·DATA</span> Romil Desai</a>
+        <nav aria-label="Sections">
+          <a href="#strengths">Strengths</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <!-- HERO -->
+      <div class="hero">
+        <p class="kicker">Toronto, Ontario · Applying for Data Engineer roles</p>
+        <h1>Romil Desai</h1>
+        <p class="roles">Data Engineer <span>— SQL, data modelling, pipelines &amp; warehousing</span></p>
+        <p class="lede">Data Engineer focused on SQL, data modelling, and building end-to-end data pipelines — from ingestion and transformation to warehousing and analytics. I design normalised schemas and fact &amp; dimension models, write SQL across PostgreSQL, MSSQL, MySQL and Oracle, and build ETL workflows with Spark, Kafka, Airflow and Pandas. My core work centres on Snowflake and the Databricks Lakehouse, cloud data tools across GCP, AWS and Azure — including BigQuery ML for analytics in SQL — and BI in Tableau and Power BI. In my professional experience, my work is centred on database design, SQL and data modelling for business data systems.</p>
+        <div class="meta-row">
+          <span>📍 <b>Toronto, Ontario</b></span>
+          <span>💼 <b>Professional Experience (Aug 2024 – present) — SQL, databases &amp; data modelling</b></span>
+          <span>🎓 <b>Computer Programming, Humber Polytechnic</b></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="#projects">View projects</a>
+          <a class="btn ghost" href="https://github.com/romildesai" target="_blank" rel="noopener">GitHub</a>
+          <button class="btn ghost" id="downloadBtn" type="button">Download résumé summary</button>
+        </div>
+        <div class="stats" aria-label="Highlights">
+          <div class="stat"><div class="num">5</div><div class="lbl">Database systems worked with — PostgreSQL, MSSQL, MySQL, Oracle &amp; Firebase Realtime Database</div></div>
+          <div class="stat"><div class="num">3</div><div class="lbl">End-to-end data projects — modelling, pipelines and warehousing</div></div>
+          <div class="stat"><div class="num">BigQuery ML</div><div class="lbl">Machine learning in SQL on GCP, used for predictive analytics</div></div>
+          <div class="stat"><div class="num">8.60 / 10</div><div class="lbl">CGPA — Bachelor of Computer Application, RK University</div></div>
+        </div>
+      </div>
+
+      <!-- STRENGTHS -->
+      <section id="strengths">
+        <h2>Data engineering strengths</h2>
+        <p class="sec-sub">What I bring to a data engineering role, drawn directly from my internship and project work.</p>
+        <div class="strength-grid">
+          <div class="strength"><span class="ico" aria-hidden="true">🗄️</span><h3>Data modelling &amp; normalisation</h3><p>Designing schemas that stay consistent as they grow — the PostgreSQL data model behind the ERP System and the fact &amp; dimension tables in the Snowflake cricket warehouse.</p></div>
+          <div class="strength"><span class="ico" aria-hidden="true">🔍</span><h3>SQL across five databases</h3><p>Daily SQL work in PostgreSQL and MSSQL at my internship, plus MySQL, Oracle and Firebase Realtime Database — the same query thinking, applied across engines.</p></div>
+          <div class="strength"><span class="ico" aria-hidden="true">🔄</span><h3>Pipelines &amp; ETL</h3><p>Building pipelines that ingest, clean and transform data end to end — batch and streaming ingestion, Spark and Pandas transformation, and Airflow orchestration into warehouses like Snowflake.</p></div>
+          <div class="strength"><span class="ico" aria-hidden="true">⚡</span><h3>Real-time data sync</h3><p>Firebase Realtime Database keeping student data — grades, schedules, announcements — in sync across devices the moment it changes, with FCM push notifications on top.</p></div>
+          <div class="strength"><span class="ico" aria-hidden="true">☁️</span><h3>Cloud data platforms</h3><p>Google Cloud Platform in production-style work: Firebase, BigQuery ML and Google Kubernetes Engine (GKE) to deploy, scale and manage cloud applications — plus AWS familiarity.</p></div>
+          <div class="strength"><span class="ico" aria-hidden="true">📈</span><h3>Predictive analytics with BigQuery ML</h3><p>Applying machine learning directly in BigQuery ML for predictive analytics and data-driven decision making — models where the data already lives.</p></div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h2>Technical skills</h2>
+        <p class="sec-sub">My data engineering skillset, end to end — from ingestion and transformation through storage, orchestration, warehousing and BI, on top of the databases, languages and back-end work from my résumé.</p>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <h3>Databases &amp; SQL</h3>
+            <p>The core of my data work.</p>
+            <div class="tags">
+              <span class="tag hot">SQL</span><span class="tag hot">PostgreSQL</span><span class="tag hot">MS SQL / MSSQL</span>
+              <span class="tag hot">MySQL</span><span class="tag">Oracle</span><span class="tag">Firebase Realtime Database</span>
+              <span class="tag">Data modelling</span><span class="tag">Normalisation</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Data Ingestion</h3>
+            <p>Getting data in — batch, files, APIs and streaming.</p>
+            <div class="tags">
+              <span class="tag hot">Apache Kafka</span><span class="tag hot">Apache NiFi</span><span class="tag hot">AWS Glue</span>
+              <span class="tag">APIs</span><span class="tag">Files</span><span class="tag">Streaming ingestion</span><span class="tag">Batch ingestion</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Transformation &amp; Processing</h3>
+            <p>Turning raw data into clean, usable datasets.</p>
+            <div class="tags">
+              <span class="tag hot">Apache Spark</span><span class="tag hot">Pandas</span><span class="tag">Apache Pig</span>
+              <span class="tag">Data wrangling</span><span class="tag">Normalisation</span><span class="tag">Aggregation</span><span class="tag">ETL / ELT</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Storage, Lakes &amp; Warehouses</h3>
+            <p>Where data lives for analytics and scale.</p>
+            <div class="tags">
+              <span class="tag hot">Snowflake</span><span class="tag hot">Databricks Lakehouse</span><span class="tag">Hadoop</span>
+              <span class="tag">Amazon S3</span><span class="tag">Cassandra</span><span class="tag">Data warehouse</span><span class="tag">Data lake</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Orchestration &amp; Streaming</h3>
+            <p>Reliable pipelines, scheduled and in real time.</p>
+            <div class="tags">
+              <span class="tag hot">Apache Airflow</span><span class="tag hot">Apache Kafka</span>
+              <span class="tag">Pipelines as code (Python)</span><span class="tag">Batch processing</span><span class="tag">Real-time processing</span><span class="tag">Databricks</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Cloud — GCP, AWS &amp; Azure</h3>
+            <p>Where the data lives and runs.</p>
+            <div class="tags">
+              <span class="tag hot">Google Cloud Platform</span><span class="tag hot">BigQuery ML</span><span class="tag hot">Google Kubernetes Engine</span>
+              <span class="tag hot">AWS Athena</span><span class="tag hot">AWS Glue</span><span class="tag hot">Amazon Redshift</span>
+              <span class="tag hot">Azure Data Factory</span><span class="tag">Azure Databricks</span><span class="tag">Azure SQL Data Warehouse</span>
+              <span class="tag">Amazon S3</span><span class="tag">Firebase</span><span class="tag">Docker</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Visualisation &amp; BI</h3>
+            <p>Making warehouse data readable for stakeholders.</p>
+            <div class="tags">
+              <span class="tag hot">Tableau</span><span class="tag hot">Power BI</span>
+              <span class="tag">Dashboards</span><span class="tag">Reporting</span><span class="tag">BigQuery ML</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <p>For pipelines, back-ends and analysis.</p>
+            <div class="tags">
+              <span class="tag hot">Python</span><span class="tag hot">SQL</span><span class="tag">Java</span><span class="tag">C#</span>
+              <span class="tag">JavaScript / TypeScript</span><span class="tag">C</span><span class="tag">PHP</span><span class="tag">HTML / CSS</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Back-end &amp; APIs</h3>
+            <p>Systems that produce and serve data.</p>
+            <div class="tags">
+              <span class="tag hot">RESTful APIs</span><span class="tag hot">Node.js / Express</span><span class="tag">ASP.NET / .NET Core</span>
+              <span class="tag">React</span><span class="tag">Bootstrap</span><span class="tag">JWT</span><span class="tag">Firebase Authentication</span><span class="tag">jQuery / Redux</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Concepts</h3>
+            <p>How I work.</p>
+            <div class="tags">
+              <span class="tag">Agile development</span><span class="tag">OOP</span><span class="tag">Data Structures &amp; Algorithms</span>
+              <span class="tag">Test-Driven Development</span><span class="tag">Database Management Systems</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Tools</h3>
+            <p>Day-to-day development.</p>
+            <div class="tags">
+              <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Postman</span><span class="tag">Jenkins</span>
+              <span class="tag">Visual Studio / VS Code</span><span class="tag">Bitbucket</span><span class="tag">Eclipse / NetBeans</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2>Projects</h2>
+        <p class="sec-sub">Three projects, each one a data system underneath: a database modelled properly, pipelines moving and transforming data, and analytics on top. Code on <a href="https://github.com/romildesai" target="_blank" rel="noopener">GitHub</a>.</p>
+        <div class="proj-grid">
+
+          <article class="proj featured">
+            <div class="proj-body">
+              <p class="proj-type">Data Engineering · Snowflake + Snowflake SQL</p>
+              <h3>Cricket Analytics — Snowflake Data Warehouse</h3>
+              <p>An end-to-end data engineering project on real ODI cricket data — raw JSON loaded into Snowflake, cleaned and modelled into a warehouse, kept continuously up to date, and visualised in SnowSight.</p>
+              <ul>
+                <li>Loaded ODI cricket match JSON data into Snowflake and cleaned and transformed it with Snowflake SQL</li>
+                <li>Modelled the warehouse as fact and dimension tables for matches and players</li>
+                <li>Built player batting and bowling statistics to answer real business questions from the match data</li>
+                <li>Automated continuous loading with Snowflake Streams &amp; Tasks — CI/CD-style ingestion with schema change detection</li>
+                <li>Visualised the results in SnowSight; Snowpark used for a glimpse of Python-based processing</li>
+              </ul>
+              <div class="tags"><span class="tag">Snowflake</span><span class="tag">Snowflake SQL</span><span class="tag">SnowSight</span><span class="tag">JSON</span><span class="tag">Streams &amp; Tasks</span><span class="tag">Snowpark</span></div>
+              <p style="margin-top:14px;font-size:14px;color:var(--muted)"><a href="https://youtu.be/qDmqE89DSQQ" target="_blank" rel="noopener">Watch the build on YouTube ↗</a> · Built following the tutorial by Data Engineering Simplified</p>
+            </div>
+
+            <div class="arch-panel" id="cricket-architecture">
+              <p class="arch-kicker">Architecture diagram</p>
+              <h4>How the cricket warehouse is built</h4>
+              <p class="arch-intro">Raw ODI match JSON is kept exactly as it arrives, then parsed and cleaned in Snowflake SQL into a star schema — so new matches can be loaded continuously without rebuilding the warehouse.</p>
+
+              <div class="arch-flow" role="img" aria-label="Architecture flow: ODI JSON files land in a Snowflake stage and raw table, are transformed with Snowflake SQL, modelled into fact and dimension tables, and visualised in SnowSight">
+                <div class="arch-box">
+                  <div class="stage">1 · Source</div>
+                  <h5>ODI match JSON files</h5>
+                  <p>Real ODI cricket match data in JSON — match info, innings and ball-by-ball delivery details nested inside each file.</p>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">→</div>
+                <div class="arch-box">
+                  <div class="stage">2 · Landing &amp; raw layer</div>
+                  <h5>Snowflake stage → raw table</h5>
+                  <p>Files land in a Snowflake stage and are loaded into a raw table.</p>
+                  <ul><li>JSON stored as <b>VARIANT</b></li><li>Nothing cleaned yet — source kept as-is</li></ul>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">→</div>
+                <div class="arch-box core">
+                  <div class="stage">3 · Clean &amp; transform</div>
+                  <h5>Snowflake SQL</h5>
+                  <p>Parse and flatten the nested JSON, cast types, clean and standardise match, player and delivery fields.</p>
+                  <ul><li>Flatten innings &amp; deliveries</li><li>Schema change detection</li></ul>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">→</div>
+                <div class="arch-box">
+                  <div class="stage">4 · Analytics &amp; BI</div>
+                  <h5>SnowSight</h5>
+                  <p>SQL for business questions — player batting and bowling stats, match analysis — visualised in SnowSight dashboards.</p>
+                </div>
+              </div>
+
+              <div class="arch-schema">
+                <div class="stage">Warehouse layer · Star schema in Snowflake</div>
+                <div class="schema-grid">
+                  <div class="schema-col">
+                    <div class="schema-node"><b>dim_match</b><span>match, date, venue, teams</span></div>
+                    <div class="schema-node"><b>dim_player</b><span>player details</span></div>
+                  </div>
+                  <div class="schema-fact"><b>Fact tables</b><span>Batting &amp; bowling facts built from cleaned deliveries — runs, balls, wickets and per-match player performance, joined to the dimensions for fast analytics queries.</span></div>
+                  <div class="schema-col">
+                    <div class="schema-node"><b>dim_team</b><span>team details</span></div>
+                    <div class="schema-node"><b>Clean layer</b><span>parsed, typed, cleaned tables</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-loop">
+                <p><b>Continuous loading loop — Streams &amp; Tasks:</b> New JSON arrives → a <b>Stream</b> captures what changed in the raw layer → a scheduled <b>Task</b> runs the Snowflake SQL transforms → fact &amp; dimension tables are updated → SnowSight reflects the latest matches. No full reload needed.</p>
+              </div>
+
+              <div class="arch-notes">
+                <div class="arch-note"><h5>Why keep a raw VARIANT layer?</h5><p>The original JSON is preserved before any cleaning, so transforms can be re-run or fixed without re-collecting the source data.</p></div>
+                <div class="arch-note"><h5>Why a star schema?</h5><p>Fact and dimension tables keep batting and bowling questions simple and fast — filter by player, team or match without unnesting JSON every time.</p></div>
+                <div class="arch-note"><h5>Why Streams &amp; Tasks?</h5><p>They turn a one-off load into a pipeline: only new or changed data is processed, and schema changes are detected as part of the flow. Snowpark was explored as a glimpse of the same processing in Python.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-body">
+              <p class="proj-type">Data Platform · PostgreSQL</p>
+              <h3>ERP System</h3>
+              <p>A business data system built on a PostgreSQL data model — designed for integrity, efficient querying and reliable reporting across the business.</p>
+              <ul>
+                <li>PostgreSQL for robust, scalable data management — data integrity and efficient querying</li>
+                <li>Modelled and normalised the database schema so orders, users and business records stay consistent as data grows</li>
+                <li>Structured data flows between the database and the rest of the system for orders, users and notifications</li>
+                <li>Requirements gathered from stakeholders and iterated on their feedback</li>
+              </ul>
+              <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Data modelling</span><span class="tag">Normalisation</span><span class="tag">SQL</span><span class="tag">Node.js</span></div>
+            </div>
+            <div class="proj-viz" aria-hidden="true">
+              <div class="viz-title">The data layer</div>
+              <svg viewBox="0 0 320 150" width="100%" height="150" role="img" aria-label="Diagram of a PostgreSQL database at the centre with business data flows connected">
+                <rect x="112" y="52" width="96" height="46" rx="9" fill="var(--accent)"/>
+                <text x="160" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-ink)">PostgreSQL</text>
+                <text x="160" y="88" text-anchor="middle" font-size="10.5" fill="var(--accent-ink)">data model</text>
+                <rect x="8" y="10" width="86" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="51" y="31" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Web UI</text>
+                <rect x="226" y="10" width="86" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="269" y="31" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Email API</text>
+                <rect x="117" y="112" width="86" height="30" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="160" y="131" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">JWT auth</text>
+                <path d="M94 40 L118 56 M226 40 L202 56 M160 98 L160 110" stroke="var(--muted)" stroke-width="2"/>
+                <text x="160" y="128" text-anchor="middle" font-size="0" fill="var(--muted)">.</text>
+              </svg>
+              <div class="viz-cap">One database, designed once and designed properly, serving the whole business — orders, users and notifications all stored, queried and kept consistent in PostgreSQL.</div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-body">
+              <p class="proj-type">Real-Time Data · Firebase Realtime Database</p>
+              <h3>Student Portal App — Android</h3>
+              <p>An Android app where student data lives in Firebase Realtime Database and syncs to every device as it changes.</p>
+              <ul>
+                <li>Realtime Database storing and syncing grades, schedules and announcements</li>
+                <li>Firebase Authentication for secure access; FCM push notifications for important updates</li>
+                <li>Intuitive, user-friendly interface; usability testing used to refine the app</li>
+              </ul>
+              <div class="tags"><span class="tag">Java</span><span class="tag">Firebase Auth</span><span class="tag">Realtime Database</span><span class="tag">FCM</span><span class="tag">Android</span></div>
+            </div>
+            <div class="proj-viz" aria-hidden="true">
+              <div class="viz-title">Real-time sync — write once, everywhere instantly</div>
+              <svg viewBox="0 0 320 132" width="100%" height="132" role="img" aria-label="Diagram of a realtime database syncing to phones">
+                <rect x="112" y="8" width="96" height="40" rx="9" fill="var(--accent)"/>
+                <text x="160" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-ink)">Realtime DB</text>
+                <text x="160" y="40" text-anchor="middle" font-size="9.5" fill="var(--accent-ink)">grades · schedules</text>
+                <rect x="22" y="86" width="62" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="53" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phone</text>
+                <rect x="129" y="86" width="62" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="160" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phone</text>
+                <rect x="236" y="86" width="62" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="267" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phone</text>
+                <path d="M130 48 L62 84 M160 48 L160 84 M190 48 L258 84" stroke="var(--muted)" stroke-width="2"/>
+              </svg>
+              <div class="viz-cap">No refresh, no stale copies: when a grade or announcement is written, every signed-in student sees it — and FCM tells them it arrived.</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <h2>Experience</h2>
+        <p class="sec-sub">Hands-on professional experience in data engineering and software development — focused on databases, SQL and data modelling.</p>
+        <div class="timeline">
+          <div class="job">
+            <h3>Software Developer Intern — Data Engineering Focus</h3>
+            <p class="when">AUG 2024 — PRESENT · AHMEDABAD, INDIA</p>
+            <ul>
+              <li>Worked extensively with PostgreSQL, MSSQL and Firebase Realtime Database — data modelling, normalisation and real-time data syncing</li>
+              <li>Wrote SQL for querying, managing and keeping business data consistent across database systems</li>
+              <li>Designed and maintained database schemas for business data systems, with a focus on data integrity and efficient querying</li>
+              <li>Used Google Cloud Platform data services including Firebase and BigQuery ML for analytics workloads</li>
+              <li>Applied BigQuery ML for predictive analytics and data-driven decision making — machine learning in SQL, where the data lives</li>
+              <li>Built and supported data-driven application features, working with structured business data end to end</li>
+              <li>Worked in an Agile team environment — Git-based workflows with Docker</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education">
+        <h2>Education</h2>
+        <p class="sec-sub">&nbsp;</p>
+        <div class="two-col">
+          <div class="info-card">
+            <h3>Humber Polytechnic — Toronto, Ontario</h3>
+            <p class="when">2023 — 2026 · COMPLETED</p>
+            <p><b>Computer Programming</b></p>
+            <ul>
+              <li>Coursework: Computer Architecture, Comparison of Learning Algorithms, Computational Theory, advanced programming languages</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>RK University — Rajkot, India</h3>
+            <p class="when">JUNE 2020 — APRIL 2023</p>
+            <p><b>Bachelor of Computer Application</b> · CGPA 8.60 / 10</p>
+            <ul>
+              <li>Coursework: Database Management Systems, programming languages, computer networks, operating systems, software engineering</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="contact-card">
+          <h2>Let's talk about a Data Engineer role</h2>
+          <p>I'm in Toronto and applying now for Data Engineer roles. Email is fastest, or find my code on GitHub and my background on LinkedIn.</p>
+          <div class="contact-grid">
+            <div class="contact-item"><div class="k">Email</div><div class="v"><a href="mailto:romildesai1415@gmail.com">romildesai1415@gmail.com</a></div></div>
+            <div class="contact-item"><div class="k">Phone</div><div class="v"><a href="tel:+14166164022">416-616-4022</a></div></div>
+            <div class="contact-item"><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/romil-desai-9a4803206/" target="_blank" rel="noopener">linkedin.com/in/romil-desai-9a4803206</a></div></div>
+            <div class="contact-item"><div class="k">GitHub</div><div class="v"><a href="https://github.com/romildesai" target="_blank" rel="noopener">github.com/romildesai</a></div></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <a class="btn solid" href="mailto:romildesai1415@gmail.com?subject=Data%20Engineer%20role%20—%20Romil%20Desai">Email me</a>
+            <button class="btn" id="copyBtn" type="button" style="background:transparent;color:inherit">Copy email</button>
+            <span class="copied" id="copyMsg" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">Romil Desai · Toronto, Ontario · Aspiring Data Engineer · <a href="mailto:romildesai1415@gmail.com">romildesai1415@gmail.com</a> · <a href="https://github.com/romildesai" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/romil-desai-9a4803206/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </footer>
+
+    <script>
+      // Copy email
+      var copyBtn = document.getElementById('copyBtn');
+      var copyMsg = document.getElementById('copyMsg');
+      copyBtn.addEventListener('click', function(){
+        var email = 'romildesai1415@gmail.com';
+        function done(){ copyMsg.textContent = 'Copied ✓'; setTimeout(function(){ copyMsg.textContent=''; }, 2500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, function(){ copyMsg.textContent = email; });
+        } else {
+          var ta = document.createElement('textarea'); ta.value = email; document.body.appendChild(ta);
+          ta.select(); try { document.execCommand('copy'); done(); } catch(e){ copyMsg.textContent = email; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      // Download a plain-text résumé summary generated from the real résumé content on this page
+      document.getElementById('downloadBtn').addEventListener('click', function(){
+        var lines = [
+          'ROMIL DESAI — Aspiring Data Engineer',
+          'Toronto, Ontario | romildesai1415@gmail.com | 416-616-4022',
+          'linkedin.com/in/romil-desai-9a4803206/ | github.com/romildesai',
+          '',
+          'DATA ENGINEERING STRENGTHS',
+          '- Data modelling and normalisation (ERP System, Snowflake cricket warehouse)',
+          '- SQL across PostgreSQL, MSSQL, MySQL, Oracle and Firebase Realtime Database',
+          '- Pipelines and ETL: ingestion, transformation and orchestration with Spark, Kafka and Airflow; BigQuery ML for predictive analytics on GCP',
+          '',
+          'TECHNICAL SKILLS',
+          'Languages: Python, SQL, Java, C#, JavaScript/TypeScript, C, PHP, HTML/CSS',
+          'Databases: PostgreSQL, MS SQL, MySQL, Oracle, Firebase Realtime Database',
+          'Ingestion: Apache Kafka, Apache NiFi, AWS Glue, APIs, files, streaming & batch ingestion',
+          'Transformation: Apache Spark, Apache Pig, Pandas, data wrangling, normalisation, aggregation, ETL/ELT',
+          'Storage & Warehousing: Snowflake, Databricks Lakehouse, Hadoop, Amazon S3, Cassandra, data warehouses & data lakes',
+          'Orchestration & Streaming: Apache Airflow (pipelines as code in Python), Apache Kafka, batch & real-time processing, Databricks',
+          'Cloud: GCP (BigQuery ML, GKE, Firebase); AWS (Athena, Glue, Redshift, S3); Azure (Data Factory, Databricks, Azure SQL Data Warehouse); Docker',
+          'Visualisation & BI: Tableau, Power BI, dashboards, reporting',
+          'Frameworks/Tools: Node.js/Express, ASP.NET/.NET Core, React, Bootstrap, Git, Jenkins, Postman',
+          'Concepts: Agile, OOP, Data Structures & Algorithms, Test-Driven Development',
+          '',
+          'EXPERIENCE',
+          'Software Developer Intern — Data Engineering Focus, Ahmedabad, India | Aug 2024 - Present',
+          '- Extensive work with PostgreSQL, MSSQL and Firebase Realtime Database: data modelling, normalisation, real-time syncing',
+          '- SQL for querying, managing and keeping business data consistent across database systems',
+          '- Designed and maintained database schemas for business data systems, focused on data integrity and efficient querying',
+          '- GCP data services including Firebase and BigQuery ML for analytics workloads',
+          '- BigQuery ML applied to predictive analytics and data-driven decision making',
+          '- Built and supported data-driven application features, working with structured business data end to end',
+          '- Agile practices, Git workflows, Docker',
+          '',
+          'PROJECTS',
+          '- Cricket Analytics — Snowflake Data Warehouse (Snowflake, Snowflake SQL, SnowSight, JSON, Streams & Tasks): ODI cricket JSON loaded into Snowflake, cleaned/transformed with Snowflake SQL, fact + dimension tables, player batting/bowling stats, continuous loading with Streams & Tasks, schema change detection, visualisation in SnowSight',
+          '- ERP System (PostgreSQL, Data Modelling, SQL, Node.js): PostgreSQL data model, normalised schema, structured data flows for orders and users',
+          '- Student Portal App, Android (Java, Firebase): Realtime Database sync of grades/schedules/announcements, Firebase Auth, FCM',
+          '',
+          'EDUCATION',
+          'Humber Polytechnic, Toronto — Computer Programming | 2023 - 2026 (Completed)',
+          'RK University, Rajkot, India — Bachelor of Computer Application, CGPA 8.60/10 | June 2020 - April 2023'
+        ];
+        var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'Romil-Desai-Resume-Summary.txt';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      });
+
+      // Active nav highlighting
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav nav a'));
+      var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      function onScroll(){
+        var y = window.scrollY + 140, current = null;
+        sections.forEach(function(s){ if (s.offsetTop <= y) current = s; });
+        navLinks.forEach(function(a){ a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id); });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>
